@@ -51,7 +51,7 @@ function App() { // componente principal do aplicativo, onde toda a lógica e in
             <path d="M16 10a4 4 0 01-8 0" />
           </svg>
         </div>
-        <h1>Lista de Mercado</h1>
+        <h1>Lista de Mercado - teste </h1>
         <p className="subtitle">
           Semana de {new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' })}
         </p>
