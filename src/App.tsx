@@ -1,37 +1,37 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react' // useState (serve para guardar e atualizar dados) para gerenciar o estado da lista e do input, useEffect para sincronizar com o localStorage (memória do navegador) 
 import './App.css'
 
-interface GroceryItem {
-  id: number
-  name: string
-  checked: boolean
+interface GroceryItem { // typescript sendo usado para definir a estrutura de um item da lista, garantindo que cada item tenha um id, nome e status de checado (marcado ou não) 
+  id: number // para identificação única de cada item, importante para operações como marcar ou excluir
+  name: string // o nome do produto 
+  checked: boolean // indica se o item foi marcado como comprado ou não
 }
 
-function App() {
-  const [items, setItems] = useState<GroceryItem[]>(() => {
+function App() { // componente principal do aplicativo, onde toda a lógica e interface são definidas
+  const [items, setItems] = useState<GroceryItem[]>(() => { // carregar a lista do localStorage ao iniciar o app
     const saved = localStorage.getItem('grocery-list')
-    return saved ? JSON.parse(saved) : []
+    return saved ? JSON.parse(saved) : [] // converte texto salvo de volta para objeto JavaScript
   })
   const [input, setInput] = useState('')
 
-  useEffect(() => {
-    localStorage.setItem('grocery-list', JSON.stringify(items))
+  useEffect(() => { // salvar a lista no localStorege toda vez que ela for atualizada
+    localStorage.setItem('grocery-list', JSON.stringify(items)) // converte a lista para texto antes de salvar, pois localStorage só aceita strings
   }, [items])
 
-  const addItem = () => {
-    const trimmed = input.trim()
-    if (!trimmed) return
-    setItems(prev => [...prev, { id: Date.now(), name: trimmed, checked: false }])
+  const addItem = () => { // funçào lógica que serve para adicionar um novo item a lista
+    const trimmed = input.trim() // evita que o usuário adicione itens vázios ou com espaços desnecessários 
+    if (!trimmed) return // se vazio, não faz nada 
+    setItems(prev => [...prev, { id: Date.now(), name: trimmed, checked: false }]) // o ...prev mantém os itens anteriores e adiciona o novo; date.now() gera um id único baseado no tempo atual; checked começa como false, pois o item ainda não foi marcado
     setInput('')
   }
 
-  const toggleItem = (id: number) => {
+  const toggleItem = (id: number) => { // função lógica que serve para marcar ou desmarcar um item da lista 
     setItems(prev =>
       prev.map(item => item.id === id ? { ...item, checked: !item.checked } : item)
     )
   }
 
-  const deleteItem = (id: number) => {
+  const deleteItem = (id: number) => { // função lógica que serve para excluir um item da lista
     setItems(prev => prev.filter(item => item.id !== id))
   }
 
